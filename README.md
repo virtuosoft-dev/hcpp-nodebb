@@ -8,11 +8,11 @@ With this plugin installed, a new Quick Installer option will appear. User accou
 - Hestia's PostgreSQL support (`DB_SYSTEM` includes `pgsql`). NodeBB databases are created as PostgreSQL with the `utf8` charset automatically.
 
 ## Installation
-Clone the latest release version (i.e. replace **v2.0.0** below with the latest release version) to the nodebb folder:
+Clone the latest release version (i.e. replace **v2.1.0** below with the latest release version) to the nodebb folder:
 
 ```
 cd /usr/local/hestia/plugins
-sudo git clone --branch v2.0.0 https://github.com/virtuosoft-dev/hcpp-nodebb nodebb
+sudo git clone --branch v2.1.0 https://github.com/virtuosoft-dev/hcpp-nodebb nodebb
 ```
 
 Note: It is important that the destination plugin folder name is `nodebb`.
