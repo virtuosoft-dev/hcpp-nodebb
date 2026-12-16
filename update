@@ -14,3 +14,26 @@ if [ -d /usr/local/hestia/data/hcpp/uninstallers ]; then
     cp -f "$dir/uninstall" /usr/local/hestia/data/hcpp/uninstallers/nodebb
     chmod 700 /usr/local/hestia/data/hcpp/uninstallers/nodebb
 fi
+
+# Existing instances need to trust the local nginx reverse proxy so that secure
+# session cookies are sent (otherwise login and socket.io fail with invalid CSRF)
+python3 - <<'PY'
+import glob, json, os
+for path in glob.glob('/home/*/web/*/nodeapp/**/config.json', recursive=True):
+    folder = os.path.dirname(path)
+    if not os.path.exists(os.path.join(folder, 'nodebb.config.js')):
+        continue
+    try:
+        with open(path) as f:
+            cfg = json.load(f)
+    except Exception:
+        continue
+    if cfg.get('database') != 'postgres' or cfg.get('trust_proxy') is True:
+        continue
+    cfg['trust_proxy'] = True
+    st = os.stat(path)
+    with open(path, 'w') as f:
+        json.dump(cfg, f, indent=2)
+    os.chown(path, st.st_uid, st.st_gid)
+    print('Enabled trust_proxy for', path)
+PY

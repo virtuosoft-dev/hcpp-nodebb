@@ -1,5 +1,6 @@
 {
     "secret": "%nodebb_secret%",
+    "trust_proxy": true,
     "database": "postgres",
     "postgres": {
         "host": "%database_host%",

@@ -25,6 +25,12 @@ module.exports = {
         let config = JSON.parse(fs.readFileSync(__dirname + '/config.json'));
         config.url = url;
         config.port = String(nodeapp._port);
+        // NodeBB runs behind Hestia's nginx reverse proxy. Without trusting the
+        // X-Forwarded-Proto header Express never considers HTTPS requests secure,
+        // so secure session cookies are withheld and login / socket.io fail.
+        if (typeof config.trust_proxy === 'undefined') {
+            config.trust_proxy = true;
+        }
         fs.writeFileSync(__dirname + '/config.json', JSON.stringify(config, null, 2));
 
         // Run NodeBB in the foreground under PM2 so stop/restart are managed properly
