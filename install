@@ -1,14 +1,22 @@
 #!/bin/bash
 export DEBIAN_FRONTEND=noninteractive
-dir=$PWD
+dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 
 ############################################
 # Install NodeBB
 ############################################
-# Copy over our Quick Install App
-cd $dir
-rsync -r ./Installers/ /usr/local/hestia/web/src/app/WebApp/Installers/
+# Copy over our Quick Install App (only our own installer folder)
+rsync -r --delete --chmod=Du=rwx,Dg=rx,Do=rx,Fu=rw,Fg=r,Fo=r \
+    "$dir/Installers/NodeBB/" \
+    /usr/local/hestia/web/src/app/WebApp/Installers/NodeBB/
 /usr/local/hestia/bin/v-invoke-plugin nodebb_install
 
-# Notify installation has finished
-/usr/local/hestia/bin/v-add-user-notification admin "NodeBB" "&#128153; NodeBB plugin has finished installing."
+# Notify installation has finished (resolve the admin account; it may not be "admin")
+admin=$(/usr/local/hestia/bin/v-list-users json 2>/dev/null | python3 -c '
+import json, sys
+users = json.load(sys.stdin)
+print(next((u for u in users if str(users[u].get("ROLE", "")).upper() == "ADMIN"), ""))
+' 2>/dev/null)
+if [ -n "$admin" ]; then
+    /usr/local/hestia/bin/v-add-user-notification "$admin" "NodeBB" "&#x1F4D8; NodeBB plugin has finished installing."
+fi

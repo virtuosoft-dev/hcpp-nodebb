@@ -1,0 +1,16 @@
+#!/bin/bash
+# Pluginable runs this script after a tag upgrade: ./update <old> <new>
+# The Quick Install App is copied into Hestia's web tree (not tracked by git) and
+# the install script does not re-run on upgrades, so refresh the copied installer.
+set -e
+dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+
+rsync -r --delete --chmod=Du=rwx,Dg=rx,Do=rx,Fu=rw,Fg=r,Fo=r \
+    "$dir/Installers/NodeBB/" \
+    /usr/local/hestia/web/src/app/WebApp/Installers/NodeBB/
+
+# Refresh pluginable's copy of the uninstall script as well
+if [ -d /usr/local/hestia/data/hcpp/uninstallers ]; then
+    cp -f "$dir/uninstall" /usr/local/hestia/data/hcpp/uninstallers/nodebb
+    chmod 700 /usr/local/hestia/data/hcpp/uninstallers/nodebb
+fi

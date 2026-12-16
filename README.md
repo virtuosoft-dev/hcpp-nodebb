@@ -2,8 +2,13 @@
 A plugin for Hestia Control Panel (via hestiacp-pluginable) that enables hosting a NodeBB instance.
 With this plugin installed, a new Quick Installer option will appear. User accounts can host their own NodeBB instance either in the root domain or as a subfolder installation. For instance, it is possible to run WordPress in the root domain while having NodeBB installed on the same domain in a subfolder (i.e. https://example.com/nodebb-forum).
 
+## Requirements
+- Hestia Control Panel 1.10.x or newer with [HestiaCP-Pluginable](https://github.com/virtuosoft-dev/hestiacp-pluginable) (pluginable 2.x) and [HCPP-NodeApp](https://github.com/virtuosoft-dev/hcpp-nodeapp) installed.
+- NodeApp must have NodeJS **v22** or **v24** installed (NodeBB v4 requires NodeJS 22 or newer). The installer defaults to **v24** and lists only the NodeJS majors actually installed.
+- Hestia's PostgreSQL support (`DB_SYSTEM` includes `pgsql`). NodeBB databases are created as PostgreSQL with the `utf8` charset automatically.
+
 ## Installation
-HCPP-NodeBB requires an Ubuntu or Debian based installation of [Hestia Control Panel](https://hestiacp.com) in addition to an installation of [HestiaCP-Pluginable](https://github.com/virtuosoft-dev/hestiacp-pluginable) *and* [HCPP-NodeApp](https://github.com/virtuosoft-dev/hcpp-nodeapp) to function; please ensure that you have first installed pluginable on your Hestia Control Panel before proceeding. Clone the latest release version (i.e. replace **v2.0.0** below with the latest release version) to the nodebb folder:
+Clone the latest release version (i.e. replace **v2.0.0** below with the latest release version) to the nodebb folder:
 
 ```
 cd /usr/local/hestia/plugins
@@ -12,7 +17,7 @@ sudo git clone --branch v2.0.0 https://github.com/virtuosoft-dev/hcpp-nodebb nod
 
 Note: It is important that the destination plugin folder name is `nodebb`.
 
-Be sure to logout and login again to your Hestia Control Panel as the admin user or, as admin, visit Server (gear icon) -> Configure -> Plugins -> Save; the plugin will immediately start installing depedencies in the background. 
+Be sure to logout and login again to your Hestia Control Panel as the admin user or, as admin, visit Server (gear icon) -> Configure -> Plugins -> Save; the plugin will immediately start installing dependencies in the background (this downloads the latest NodeBB release, installs its packages and pre-builds it once into `/opt/nodebb`).
 
 A notification will appear under the admin user account indicating *"NodeBB plugin has finished installing"* when complete. This may take awhile before the options appear in Hestia. You can force manual installation via:
 

@@ -1,10 +1,9 @@
 #!/bin/bash
+export DEBIAN_FRONTEND=noninteractive
 
 ############################################
 # Uninstall NodeBB
 ############################################
-rm -rf /opt/nodebb
-
 # Remove Quick Install App
 rm -rf /usr/local/hestia/web/src/app/WebApp/Installers/NodeBB
 /usr/local/hestia/bin/v-invoke-plugin nodebb_uninstall

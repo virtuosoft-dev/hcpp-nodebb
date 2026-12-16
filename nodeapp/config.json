@@ -2,13 +2,13 @@
     "secret": "%nodebb_secret%",
     "database": "postgres",
     "postgres": {
-        "host": "127.0.0.1",
-        "port": "5432",
+        "host": "%database_host%",
+        "port": "%database_port%",
         "username": "%database_user%",
         "password": "%database_password%",
         "database": "%database_name%",
         "ssl": "false"
     },
-    "url": "http://%nodebb_url%/",
+    "url": "%nodebb_url%",
     "port": "%nodebb_port%"
 }
