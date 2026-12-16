@@ -147,7 +147,7 @@ if ( ! class_exists( 'NodeBB') ) {
                 $notice = '<div class="u-mb10">
                               The NodeBB instance lives inside the "nodeapp" folder (next to "public_html"). It can be a
                               standalone instance in the domain root, or in a subfolder using the <b>Install Directory</b>
-                              field above. NodeBB requires PostgreSQL; the database is created automatically.
+                              field below. NodeBB requires PostgreSQL; the database is created automatically.
                           </div>';
 
                 // Remove Hestia's public_html related data loss alert if present; NodeBB lives in nodeapp
