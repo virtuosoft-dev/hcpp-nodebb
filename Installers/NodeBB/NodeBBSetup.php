@@ -103,6 +103,19 @@ class NodeBBSetup extends BaseSetup {
         return $form;
     }
 
+    /**
+     * Mark the pending database creation as PostgreSQL before the database is
+     * created. The panel form sets this marker from hcpp_ob_started(), but
+     * CLI callers such as the Quick start wizard never see that hook.
+     */
+    public function install(InstallationTarget $target, array $options): void {
+        $user = preg_replace('/[^a-zA-Z0-9._-]/', '', (string) $this->appcontext->user());
+        if ($user !== '') {
+            @touch('/tmp/nodebb_pgsql_' . $user);
+        }
+        parent::install($target, $options);
+    }
+
     protected function setupApplication(InstallationTarget $target, array $options): void {
         global $hcpp;
 
