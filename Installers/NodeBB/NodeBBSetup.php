@@ -113,7 +113,14 @@ class NodeBBSetup extends BaseSetup {
         if ($user !== '') {
             @touch('/tmp/nodebb_pgsql_' . $user);
         }
-        parent::install($target, $options);
+        try {
+            parent::install($target, $options);
+        } finally {
+            // Clear the marker if the install bailed before creating the database
+            if ($user !== '' && is_file('/tmp/nodebb_pgsql_' . $user)) {
+                @unlink('/tmp/nodebb_pgsql_' . $user);
+            }
+        }
     }
 
     protected function setupApplication(InstallationTarget $target, array $options): void {
